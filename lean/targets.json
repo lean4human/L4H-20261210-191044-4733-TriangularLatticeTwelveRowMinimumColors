@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-191044-4733-TriangularLatticeTwelveRowMinimumColors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "What is the least palette size $k$ for which the twelve-row triangular lattice $T_{12}$ has a coloring with no monochromatic equilateral triangle?",
+          "title": "Minimum number of colors for the twelve-row triangular lattice (Question 1)",
+          "value": "The exact twelve-row value determines whether a fourth color suffices at the next size after the paper’s four-color upper bounds at ten and eleven rows."
+        },
+        "zh": {
+          "statement": "给十二行三角格 $T_{12}$ 着色，使其中没有单色等边三角形，最少需要多少种颜色？",
+          "title": "十二行三角格的最少着色数（问题 1）",
+          "value": "原文给出十行和十一行的四色上界。确定十二行的精确值就能回答再加一行后四色是否仍然足够。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gaston A. Brouwer",
+          "Jonathan Joe",
+          "Abby A. Noble",
+          "Matt Noble"
+        ],
+        "locator": "§1, Question 1, p. 1 and the clarification on p. 2, restricted to n = 12. The upper-bound table in §2, p. 4, lists f(12) ≤ 5.",
+        "path": "README.md",
+        "prior_credit": "The paper credits Braxton Carrigan with posing the general question and also records its appearance in the 2005 Lyall–Magyar REU. The authors report $f(12) \\le 5$ in §2. The fixed TrureTuring proof establishes $f(12)=4$ by verifying a four-coloring and restricting any coloring with at most three colors to the nine-row patch.",
+        "revision": "a91f6bbb944109319bf688261c0f1748e4d7c48c",
+        "sha256": "0867192f445dcd76d370714a9e2e230f0c91357971f24451359ab7ddbcace78e"
+      },
+      "state": "preparing",
+      "target_digest": "3d71a2c3bd3f343cd4b97914b722ab600d1206b12835d4033cc59f0194e7e80d"
+    }
+  }
 }
