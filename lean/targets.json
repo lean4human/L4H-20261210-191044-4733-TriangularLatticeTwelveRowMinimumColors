@@ -31,11 +31,11 @@
           "Abby A. Noble",
           "Matt Noble"
         ],
-        "locator": "§1, Question 1, p. 1 and the clarification on p. 2, restricted to n = 12. The upper-bound table in §2, p. 4, lists f(12) ≤ 5.",
+        "locator": "Section One, Question One on page one and the clarification on page two. This instance has twelve rows. The table in Section Two on page four gives a five-color upper bound for that instance.",
         "path": "README.md",
-        "prior_credit": "The paper credits Braxton Carrigan with posing the general question and also records its appearance in the 2005 Lyall–Magyar REU. The authors report $f(12) \\le 5$ in §2. The fixed TrureTuring proof establishes $f(12)=4$ by verifying a four-coloring and restricting any coloring with at most three colors to the nine-row patch.",
-        "revision": "a91f6bbb944109319bf688261c0f1748e4d7c48c",
-        "sha256": "0867192f445dcd76d370714a9e2e230f0c91357971f24451359ab7ddbcace78e"
+        "prior_credit": "The paper credits Braxton Carrigan with posing the general question in his 2019 talk and reports that the same question appeared in the 2005 research program led by Neil Lyall and Akos Magyar. The paper gives a five-color upper bound for twelve rows. The Trureturing proof establishes that four is the least number of colors for twelve rows. It gives a proper four-coloring and proves the lower bound by restricting any coloring with at most three colors to the nine-row patch.",
+        "revision": "65b769a7a92fa220cfbefb4e2251939d753a2d88",
+        "sha256": "c25fa9e71fe269b4da64eab4471752dd09e7194559e1ebb06b9b5289ebfdeab8"
       },
       "state": "preparing",
       "target_digest": "3d71a2c3bd3f343cd4b97914b722ab600d1206b12835d4033cc59f0194e7e80d"
