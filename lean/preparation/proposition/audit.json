@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A fixed second coordinate from zero to eleven gives a row of length twelve down to one. The outer boundary is included.",
+      "clause": "patch-and-embedding",
+      "conclusion": "The coordinate subtype and its injective Euclidean image give the twelve-row patch in the statement.",
+      "definitions": "The embedding uses the unit horizontal vector and a second unit vector making sixty degrees with it. Their resulting coordinates agree with the displayed set.",
+      "dependencies": "The real Euclidean distance and positive square root of three implement the unit lattice geometry. The second coordinate determines the second lattice index.",
+      "hypotheses": "The admissible pairs have nonnegative integral coordinates and total at most eleven. Distances refer to the ordinary real Euclidean plane.",
+      "nonvacuity": "The origin and the unit neighbors in both lattice directions all belong to the patch.",
+      "quantifiers": "Both coordinates range independently over natural numbers subject to their joint sum bound. The embedding applies to every such pair.",
+      "scope_and_credit": "Figure One and the paper’s notation specify the triangular patch. The coordinates are an explicit representation of that patch at twelve rows.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty palette cannot color the nonempty patch. Allowing unused labels leaves the optimum unchanged because a coloring using fewer labels can be renamed into a smaller palette.",
+      "clause": "palette-and-assignment",
+      "conclusion": "The function type represents the paper’s assignment of colors to the lattice points and the question’s allowed palette size.",
+      "definitions": "The finite type of size given by the palette bounds the available labels. Functions into it can leave labels unused.",
+      "dependencies": "The representation uses only the point subtype and the finite type of palette labels. There is no surjectivity condition on assignments.",
+      "hypotheses": "The assignment is total on the twelve-row patch and every assigned color lies in the designated palette.",
+      "nonvacuity": "The patch has seventy-eight points. An assignment of distinct colors to all of them gives a finite feasible palette.",
+      "quantifiers": "For each natural palette size, a coloring is a function defined on every point of the patch. Feasibility at that size requires one such function.",
+      "scope_and_credit": "Page two defines a coloring as an assignment of colors to points. The finite label type makes that assignment and its palette size explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated vertices fail the distinctness premises. For distinct vertices, the injective embedding gives positive side lengths and all directions are tested.",
+      "clause": "every-equilateral-triple",
+      "conclusion": "The negation of both color equalities holding together says that at least two colors occur among the three vertices.",
+      "definitions": "Two equalities compare one Euclidean side length with each of the other two. The two color equalities characterize a common color at all three vertices.",
+      "dependencies": "The equalities use the real Euclidean distance on the embedded patch and equality of finite labels.",
+      "hypotheses": "All three pairwise inequalities require distinct vertices. The two distance equalities require an equilateral triangle.",
+      "nonvacuity": "The origin and the two points obtained by taking one unit step along the lattice generators form an equilateral triple within the patch.",
+      "quantifiers": "Properness ranges over every ordered triple of points. Each unordered three-point set is tested by any ordering of its vertices.",
+      "scope_and_credit": "The authors explicitly include all equilateral triangles on page two. The horizontal-bottom variant described there is a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound excludes every feasible palette below four, including zero. Feasibility at four is an explicit part of the assertion.",
+      "clause": "exact-minimum",
+      "conclusion": "Four is a member of the feasible set and a lower bound for that set. These two obligations express the exact minimum requested.",
+      "definitions": "The set in the least-element assertion comprises exactly the palette sizes for which there exists a coloring satisfying the properness predicate.",
+      "dependencies": "The target itself uses the point, embedding, and proper-coloring definitions. The separate proof uses the fixed upstream theorem for the witness and the lower bound.",
+      "hypotheses": "Feasible sizes admit a total coloring of the fixed twelve-row patch that forbids monochromatic equilateral triples.",
+      "nonvacuity": "The fixed upstream result supplies a proper four-coloring and a lower bound via the nine-row obstruction. Leastness includes both components.",
+      "quantifiers": "The least-element assertion requires a proper coloring at four and compares four with every natural palette size admitting a proper coloring.",
+      "scope_and_credit": "This is the twelve-row instance of Question One, explicitly considered in the source’s upper-bound table. Four is the value proved by Trureturing.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3259c49df9c7bf2674c3740bb4e708fcbdca068a8fc9aa62e900aa24d9e92cbe",
+  "repository": "lean4human/L4H-20261210-191044-4733-TriangularLatticeTwelveRowMinimumColors",
+  "reviewer_operation": "site-review-6eDPoNNOoTicR2zx0I2uhKtDmSCHML39k57dmq0Ws_U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English and Chinese statements both ask for the minimum palette size at twelve rows. The source defines the same forbidden configuration on pages one and two and treats twelve rows in the page four table. The audit covers the vertex domain, Euclidean embedding, palettes, all distinct equilateral triples, and attainable leastness. The fixed Trureturing result supplies the value four and proves both obligations.",
+  "source_digest": "c25fa9e71fe269b4da64eab4471752dd09e7194559e1ebb06b9b5289ebfdeab8",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "原文给出十行和十一行的四色上界。确定十二行的精确值就能回答再加一行后四色是否仍然足够。"
         }
       },
+      "review": {
+        "boundary_cases": "All vertices on the three sides of the patch are included. Repeated points are excluded from the equilateral test, and an empty palette cannot color this nonempty patch.",
+        "correspondence": {
+          "conclusion": "A proper four-coloring exists, and four is at most every feasible palette size.",
+          "correspondence": "The two parts of leastness establish attainable optimality and therefore give the requested exact numerical answer.",
+          "definitions": "The manuscript’s coordinate expression and the Lean embedding describe the same triangular patch. A proper assignment forbids monochromatic equilateral triples.",
+          "hypotheses": "The case has twelve rows. Every triple of distinct vertices with all sides of equal Euclidean length is subject to the color condition.",
+          "reviewer": "site-review-6eDPoNNOoTicR2zx0I2uhKtDmSCHML39k57dmq0Ws_U",
+          "scope": "The general question is recorded by Brouwer, Joe, Noble, and Noble. The present statement gives the exact value for their twelve-row case.",
+          "source_statement": "Question One on page one asks for the minimum number of colors on the triangular patch with a given number of rows. Page four treats twelve rows in its table of upper bounds."
+        },
+        "dependencies": "The frozen target uses Mathlib for the Euclidean and order definitions. The separately cited fixed Trureturing declaration proves the same leastness statement.",
+        "domains": "The vertices are bounded pairs of natural lattice indices embedded in the real Euclidean plane. The palette sizes are natural numbers and colorings are functions into the corresponding finite label types.",
+        "evidence": {
+          "audit_sha256": "688ef1f228227c5f13808aaee07f7d742d40e4833773d31e3f86a1f52f087e62",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3259c49df9c7bf2674c3740bb4e708fcbdca068a8fc9aa62e900aa24d9e92cbe"
+        },
+        "nonvacuity": "The patch contains a unit equilateral triple. Leastness requires an actual proper coloring, and the fixed proof provides one using a four-label palette.",
+        "preparer": "site-publication-65b769a7a92fa220cfbefb4e2251939d753a2d88",
+        "reviewer": "site-review-6eDPoNNOoTicR2zx0I2uhKtDmSCHML39k57dmq0Ws_U",
+        "source_sha256": "c25fa9e71fe269b4da64eab4471752dd09e7194559e1ebb06b9b5289ebfdeab8",
+        "target_digest": "3d71a2c3bd3f343cd4b97914b722ab600d1206b12835d4033cc59f0194e7e80d"
+      },
       "source": {
         "authors": [
           "Gaston A. Brouwer",
@@ -37,7 +61,7 @@
         "revision": "65b769a7a92fa220cfbefb4e2251939d753a2d88",
         "sha256": "c25fa9e71fe269b4da64eab4471752dd09e7194559e1ebb06b9b5289ebfdeab8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3d71a2c3bd3f343cd4b97914b722ab600d1206b12835d4033cc59f0194e7e80d"
     }
   }
