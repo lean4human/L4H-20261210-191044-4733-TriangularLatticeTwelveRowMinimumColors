@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the unit triangular lattice in the Euclidean plane. The twelve-row patch is\n\n$$T_{12}=\\left\\{\\left(i+\\frac{j}{2},\\frac{\\sqrt{3}\\,j}{2}\\right)\\ \\middle|\\ i,j\\in\\mathbb{Z}_{\\ge 0},\\ i+j\\le 11\\right\\}.$$",
+      "id": "patch-and-embedding",
+      "lean_fragment": "abbrev triangularLatticeTwelvePoint := {p : ℕ × ℕ // p.1 + p.2 ≤ 11}\n\n/-- The unit triangular lattice in the Euclidean plane. -/\nnoncomputable def triangularLatticeTwelveEmbed (p : triangularLatticeTwelvePoint) :\n    EuclideanSpace ℝ (Fin 2) :=\n  WithLp.toLp 2 ![(p.val.1 : ℝ) + (p.val.2 : ℝ) / 2,\n    Real.sqrt 3 * (p.val.2 : ℝ) / 2]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A coloring with a palette of size $k$ maps each point to one of $k$ labels, with unused labels allowed. For every triple of distinct points that forms an equilateral triangle, at least two colors must occur. All orientations and side lengths are included.",
+      "id": "palette-and-assignment",
+      "lean_fragment": "def triangularLatticeTwelveProper {k : ℕ}\n    (color : triangularLatticeTwelvePoint → Fin k) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A coloring with a palette of size $k$ maps each point to one of $k$ labels, with unused labels allowed. For every triple of distinct points that forms an equilateral triangle, at least two colors must occur. All orientations and side lengths are included.",
+      "id": "every-equilateral-triple",
+      "lean_fragment": "  ∀ p q r : triangularLatticeTwelvePoint, p ≠ q → p ≠ r → q ≠ r →\n    dist (triangularLatticeTwelveEmbed p) (triangularLatticeTwelveEmbed q) =\n      dist (triangularLatticeTwelveEmbed p) (triangularLatticeTwelveEmbed r) →\n    dist (triangularLatticeTwelveEmbed p) (triangularLatticeTwelveEmbed q) =\n      dist (triangularLatticeTwelveEmbed q) (triangularLatticeTwelveEmbed r) →\n    ¬ (color p = color q ∧ color p = color r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "What is the least palette size $k$ for which the twelve-row triangular lattice $T_{12}$ has a coloring with no monochromatic equilateral triangle?",
+      "id": "exact-minimum",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  IsLeast {k : ℕ | ∃ color : triangularLatticeTwelvePoint → Fin k,\n    triangularLatticeTwelveProper color} 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-65b769a7a92fa220cfbefb4e2251939d753a2d88",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement identifies the exact minimum by asserting that a proper four-coloring exists and that every proper coloring has a palette of at least four colors. It allows all orientations and side lengths.",
+      "credit": "Gaston A. Brouwer, Jonathan Joe, Abby A. Noble, and Matt Noble record Question One and give the twelve-row upper bound. They credit Braxton Carrigan with posing the general question in his 2019 talk and record its appearance in the 2005 research program led by Neil Lyall and Akos Magyar. Trureturing contributors prove the exact twelve-row value.",
+      "motivation": "The paper gives a five-color upper bound at twelve rows. The exact value determines whether four colors still suffice after adding a row to the eleven-row patch.",
+      "statement": "What is the least palette size $k$ for which the twelve-row triangular lattice $T_{12}$ has a coloring with no monochromatic equilateral triangle?",
+      "title": "Minimum number of colors for the twelve-row triangular lattice (Question 1)"
+    },
+    "zh": {
+      "contribution": "形式化同时断言存在合格的四色着色，且所有合格着色的色集至少有四种颜色。条件覆盖任意方向和边长的等边三角形。",
+      "credit": "Gaston A. Brouwer、Jonathan Joe、Abby A. Noble 和 Matt Noble 在论文中记录了问题一并给出十二行上界。论文记载 Braxton Carrigan 于二零一九年报告中提出一般问题，也记载该问题见于 Neil Lyall 和 Akos Magyar 主持的二零零五年研究项目。Trureturing 贡献者证明了十二行实例的精确值。",
+      "motivation": "原论文给出了十二行的五色上界。求出精确值可以确定十一行增加到十二行以后，四色是否仍然足够。",
+      "statement": "给十二行三角格 $T_{12}$ 着色，使其中没有单色等边三角形，最少需要多少种颜色？",
+      "title": "十二行三角格的最少着色数（问题 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-191044-4733-TriangularLatticeTwelveRowMinimumColors",
+  "review_scope": {
+    "boundary_cases": "All vertices on the three sides of the patch are included. Repeated points are excluded from the equilateral test, and an empty palette cannot color this nonempty patch.",
+    "correspondence": {
+      "conclusion": "A proper four-coloring exists, and four is at most every feasible palette size.",
+      "correspondence": "The two parts of leastness establish attainable optimality and therefore give the requested exact numerical answer.",
+      "definitions": "The manuscript’s coordinate expression and the Lean embedding describe the same triangular patch. A proper assignment forbids monochromatic equilateral triples.",
+      "hypotheses": "The case has twelve rows. Every triple of distinct vertices with all sides of equal Euclidean length is subject to the color condition.",
+      "reviewer": "site-review-6eDPoNNOoTicR2zx0I2uhKtDmSCHML39k57dmq0Ws_U",
+      "scope": "The general question is recorded by Brouwer, Joe, Noble, and Noble. The present statement gives the exact value for their twelve-row case.",
+      "source_statement": "Question One on page one asks for the minimum number of colors on the triangular patch with a given number of rows. Page four treats twelve rows in its table of upper bounds."
+    },
+    "dependencies": "The frozen target uses Mathlib for the Euclidean and order definitions. The separately cited fixed Trureturing declaration proves the same leastness statement.",
+    "domains": "The vertices are bounded pairs of natural lattice indices embedded in the real Euclidean plane. The palette sizes are natural numbers and colorings are functions into the corresponding finite label types.",
+    "nonvacuity": "The patch contains a unit equilateral triple. Leastness requires an actual proper coloring, and the fixed proof provides one using a four-label palette.",
+    "preparer": "site-publication-65b769a7a92fa220cfbefb4e2251939d753a2d88",
+    "reviewer": "site-review-6eDPoNNOoTicR2zx0I2uhKtDmSCHML39k57dmq0Ws_U",
+    "source_sha256": "c25fa9e71fe269b4da64eab4471752dd09e7194559e1ebb06b9b5289ebfdeab8",
+    "target_digest": "3d71a2c3bd3f343cd4b97914b722ab600d1206b12835d4033cc59f0194e7e80d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gaston A. Brouwer",
+      "Jonathan Joe",
+      "Abby A. Noble",
+      "Matt Noble"
+    ],
+    "locator": "Section One, Question One on page one and the clarification on page two. This instance has twelve rows. The table in Section Two on page four gives a five-color upper bound for that instance.",
+    "path": "README.md",
+    "prior_credit": "The paper credits Braxton Carrigan with posing the general question in his 2019 talk and reports that the same question appeared in the 2005 research program led by Neil Lyall and Akos Magyar. The paper gives a five-color upper bound for twelve rows. The Trureturing proof establishes that four is the least number of colors for twelve rows. It gives a proper four-coloring and proves the lower bound by restricting any coloring with at most three colors to the nine-row patch.",
+    "revision": "65b769a7a92fa220cfbefb4e2251939d753a2d88",
+    "sha256": "c25fa9e71fe269b4da64eab4471752dd09e7194559e1ebb06b9b5289ebfdeab8"
+  },
+  "source_digest": "c25fa9e71fe269b4da64eab4471752dd09e7194559e1ebb06b9b5289ebfdeab8",
+  "sources": {
+    "README.md": {
+      "sha256": "c25fa9e71fe269b4da64eab4471752dd09e7194559e1ebb06b9b5289ebfdeab8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Lattice coordinates for the twelve-row triangular patch. -/\nabbrev triangularLatticeTwelvePoint := {p : ℕ × ℕ // p.1 + p.2 ≤ 11}\n\n/-- The unit triangular lattice in the Euclidean plane. -/\nnoncomputable def triangularLatticeTwelveEmbed (p : triangularLatticeTwelvePoint) :\n    EuclideanSpace ℝ (Fin 2) :=\n  WithLp.toLp 2 ![(p.val.1 : ℝ) + (p.val.2 : ℝ) / 2,\n    Real.sqrt 3 * (p.val.2 : ℝ) / 2]\n\n/-- Every equilateral triple of distinct points uses at least two colors. -/\ndef triangularLatticeTwelveProper {k : ℕ}\n    (color : triangularLatticeTwelvePoint → Fin k) : Prop :=\n  ∀ p q r : triangularLatticeTwelvePoint, p ≠ q → p ≠ r → q ≠ r →\n    dist (triangularLatticeTwelveEmbed p) (triangularLatticeTwelveEmbed q) =\n      dist (triangularLatticeTwelveEmbed p) (triangularLatticeTwelveEmbed r) →\n    dist (triangularLatticeTwelveEmbed p) (triangularLatticeTwelveEmbed q) =\n      dist (triangularLatticeTwelveEmbed q) (triangularLatticeTwelveEmbed r) →\n    ¬ (color p = color q ∧ color p = color r)\n\n/-- Four is the minimum palette size for a proper coloring of this patch. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast {k : ℕ | ∃ color : triangularLatticeTwelvePoint → Fin k,\n    triangularLatticeTwelveProper color} 4\n",
+    "state": "preparing",
+    "target_digest": "3d71a2c3bd3f343cd4b97914b722ab600d1206b12835d4033cc59f0194e7e80d"
+  },
+  "target_id": "proposition"
+}
